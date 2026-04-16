@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подготовка к ВПР по математике, 7 класс</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a, #0b1026 65%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffd54f;
+      text-shadow: 0 0 10px rgba(255, 213, 79, 0.5);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #dbeafe;
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: rgba(10, 20, 50, 0.9);
+      border: 2px solid #3b82f6;
+      border-radius: 18px;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
+      padding: 20px;
+    }
+
+    .question-number {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #1d4ed8;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 26px;
+      line-height: 1.45;
+      background: linear-gradient(180deg, #0f172a, #172554);
+      border: 2px solid #60a5fa;
+      border-radius: 16px;
+      padding: 24px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .answer-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 18px 16px;
+      font-size: 18px;
+      text-align: left;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(180deg, #1e40af, #1d4ed8);
+      border: 2px solid #93c5fd;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      min-height: 72px;
+    }
+
+    .answer-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 14px rgba(147, 197, 253, 0.35);
+    }
+
+    .answer-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .answer-label {
+      font-weight: 700;
+      color: #ffd54f;
+      margin-right: 10px;
+    }
+
+    .selected {
+      background: linear-gradient(180deg, #f59e0b, #d97706) !important;
+      border-color: #fde68a !important;
+    }
+
+    .correct {
+      background: linear-gradient(180deg, #16a34a, #15803d) !important;
+      border-color: #bbf7d0 !important;
+    }
+
+    .wrong {
+      background: linear-gradient(180deg, #dc2626, #991b1b) !important;
+      border-color: #fecaca !important;
+    }
+
+    .muted {
+      opacity: 0.35 !important;
+      pointer-events: none;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .control-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 700;
+      background: #0ea5e9;
+      color: #082f49;
+      transition: 0.15s;
+    }
+
+    .control-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .control-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .status {
+      margin-top: 18px;
+      min-height: 32px;
+      font-size: 18px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .right-panel h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #fde68a;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .money-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+
+    .money-list li {
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: rgba(30, 64, 175, 0.45);
+border: 1px solid rgba(147, 197, 253, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .money-list li.active {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      color: #1f2937;
+      font-weight: 700;
+    }
+
+    .money-list li.safe {
+      border: 2px solid #22c55e;
+    }
+
+    .info-box {
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .info-box strong {
+      color: #fde68a;
+    }
+
+    .final-screen {
+      display: none;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .final-screen h2 {
+      font-size: 36px;
+      color: #ffd54f;
+      margin-bottom: 14px;
+    }
+
+    .final-screen p {
+      font-size: 22px;
+      color: #e0f2fe;
+    }
+
+    .restart-btn {
+      margin-top: 20px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #facc15;
+      color: #1f2937;
+    }
+
+    @media (max-width: 900px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .question-text {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Игра «Кто хочет стать миллионером?»</div>
+    <div class="subtitle">Подготовка к ВПР по математике, 7 класс</div>
+
+    <div id="gameArea" class="game-layout">
+      <div class="panel">
+        <div class="question-number" id="questionNumber">Вопрос 1</div>
+        <div class="question-text" id="questionText"></div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="controls">
+          <button class="control-btn" id="fiftyBtn">50:50</button>
+          <button class="control-btn" id="skipBtn">Пропустить вопрос</button>
+          <button class="control-btn" id="restartTopBtn">Начать заново</button>
+        </div>
+
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="panel right-panel">
+        <h3>Лестница выигрыша</h3>
+        <ul class="money-list" id="moneyList"></ul>
+
+        <div class="info-box">
+          <strong>НЗ:</strong> 3 и 8 уровень — несгораемые суммы
+        </div>
+
+        <div class="info-box">
+          <strong>Текущий результат:</strong>
+          <div id="currentPrize">0 баллов</div>
+        </div>
+
+        <div class="info-box">
+          <strong>Правильных ответов:</strong>
+          <div id="correctCount">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="finalScreen" class="panel final-screen">
+      <h2 id="finalTitle">Игра окончена!</h2>
+      <p id="finalText"></p>
+      <button class="restart-btn" onclick="restartGame()">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Вычислите: 3,6 + 2,4",
+        answers: ["5", "6", "6,2", "5,8"],
+        correct: 1
+      },
+      {
+        question: "Решите уравнение: 2x + 5 = 17",
+        answers: ["5", "6", "7", "8"],
+        correct: 1
+      },
+      {
+        question: "Чему равен периметр квадрата со стороной 7 см?",
+        answers: ["14 см", "21 см", "28 см", "49 см"],
+        correct: 2
+      },
+      {
+        question: "Упростите выражение: 4a + 3a",
+        answers: ["7a", "12a", "a", "4a³"],
+        correct: 0
+      },
+      {
+        question: "Найдите значение выражения: 5² - 9",
+        answers: ["16", "34", "25", "14"],
+        correct: 0
+      },
+      {
+        question: "Какое из чисел является отрицательным?",
+        answers: ["0,3", "-1,7", "5", "1/2"],
+        correct: 1
+      },
+      {
+        question: "Найдите площадь прямоугольника со сторонами 6 см и 4 см.",
+        answers: ["10 см²", "20 см²", "24 см²", "28 см²"],
+        correct: 2
+      },
+      {
+        question: "Решите: -8 + 13",
+        answers: ["-5", "21", "5", "-21"],
+correct: 2
+      },
+      {
+        question: "Укажите верную дробь.",
+        answers: ["7/5", "9/4", "3/8", "11/6"],
+        correct: 2
+      },
+      {
+        question: "Если x = 4, то чему равно 3x - 2?",
+        answers: ["10", "12", "14", "8"],
+        correct: 0
+      },
+      {
+        question: "Среднее арифметическое чисел 6 и 10 равно:",
+        answers: ["7", "8", "16", "4"],
+        correct: 1
+      },
+      {
+        question: "Чему равен угол, смежный с углом 65°?",
+        answers: ["25°", "65°", "115°", "180°"],
+        correct: 2
+      },
+      {
+        question: "Раскройте скобки: 3(x + 2)",
+        answers: ["3x + 2", "3x + 6", "x + 6", "6x"],
+        correct: 1
+      },
+      {
+        question: "Найдите модуль числа -12.",
+        answers: ["-12", "12", "0", "24"],
+        correct: 1
+      },
+      {
+        question: "Решите: 2/3 от 18",
+        answers: ["6", "9", "12", "15"],
+        correct: 2
+      }
+    ];
+
+    const prizes = [
+      "10 баллов",
+      "20 баллов",
+      "30 баллов",
+      "50 баллов",
+      "100 баллов",
+      "200 баллов",
+      "400 баллов",
+      "800 баллов",
+      "1500 баллов",
+      "3000 баллов",
+      "6000 баллов",
+      "12000 баллов",
+      "25000 баллов",
+      "50000 баллов",
+      "100000 баллов"
+    ];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+    let guaranteedLevel = -1;
+    let usedFifty = false;
+    let usedSkip = false;
+    let locked = false;
+
+    const questionNumber = document.getElementById("questionNumber");
+    const questionText = document.getElementById("questionText");
+    const answersBox = document.getElementById("answers");
+    const statusBox = document.getElementById("status");
+    const moneyList = document.getElementById("moneyList");
+    const currentPrize = document.getElementById("currentPrize");
+    const correctCount = document.getElementById("correctCount");
+    const gameArea = document.getElementById("gameArea");
+    const finalScreen = document.getElementById("finalScreen");
+    const finalTitle = document.getElementById("finalTitle");
+    const finalText = document.getElementById("finalText");
+    const fiftyBtn = document.getElementById("fiftyBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const restartTopBtn = document.getElementById("restartTopBtn");
+
+    function renderMoneyList() {
+      moneyList.innerHTML = "";
+      for (let i = prizes.length - 1; i >= 0; i--) {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${i + 1}</span><span>${prizes[i]}</span>`;
+        if (i === currentQuestion) li.classList.add("active");
+        if (i === 2 || i === 7) li.classList.add("safe");
+        moneyList.appendChild(li);
+      }
+    }
+
+    function renderQuestion() {
+      locked = false;
+      statusBox.textContent = "";
+      const q = questions[currentQuestion];
+      questionNumber.textContent = `Вопрос ${currentQuestion + 1}`;
+      questionText.textContent = q.question;
+      answersBox.innerHTML = "";
+
+      const labels = ["A", "B", "C", "D"];
+
+      q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.innerHTML = `<span class="answer-label">${labels[index]}:</span> ${answer}`;
+        btn.onclick = () => chooseAnswer(index, btn);
+        answersBox.appendChild(btn);
+      });
+
+      currentPrize.textContent =
+        currentQuestion === 0 ? "0 баллов" : prizes[currentQuestion - 1];
+      correctCount.textContent = correctAnswers;
+      renderMoneyList();
+      fiftyBtn.disabled = usedFifty;
+      skipBtn.disabled = usedSkip;
+    }
+
+    function chooseAnswer(index, clickedBtn) {
+      if (locked) return;
+      locked = true;
+
+      const q = questions[currentQuestion];
+      const buttons = document.querySelectorAll(".answer-btn");
+      clickedBtn.classList.add("selected");
+      statusBox.textContent = "Проверяем ответ...";
+
+      setTimeout(() => { buttons.forEach(btn => btn.disabled = true);
+
+        if (index === q.correct) {
+          clickedBtn.classList.remove("selected");
+          clickedBtn.classList.add("correct");
+          statusBox.textContent = "Верно!";
+
+          correctAnswers++;
+
+          if (currentQuestion === 2) guaranteedLevel = 2;
+          if (currentQuestion === 7) guaranteedLevel = 7;
+
+          setTimeout(() => {
+            if (currentQuestion === questions.length - 1) {
+              endGame(true);
+            } else {
+              currentQuestion++;
+              renderQuestion();
+            }
+          }, 1200);
+        } else {
+          clickedBtn.classList.remove("selected");
+          clickedBtn.classList.add("wrong");
+          buttons[q.correct].classList.add("correct");
+          statusBox.textContent = "Неверно.";
+
+          setTimeout(() => {
+            endGame(false);
+          }, 1800);
+        }
+      }, 900);
+    }
+
+    function useFiftyFifty() {
+      if (usedFifty || locked) return;
+      usedFifty = true;
+      fiftyBtn.disabled = true;
+
+      const q = questions[currentQuestion];
+      const buttons = Array.from(document.querySelectorAll(".answer-btn"));
+      let wrongIndexes = [];
+
+      buttons.forEach((btn, i) => {
+        if (i !== q.correct) wrongIndexes.push(i);
+      });
+
+      wrongIndexes.sort(() => Math.random() - 0.5);
+      const removeTwo = wrongIndexes.slice(0, 2);
+
+      removeTwo.forEach(i => {
+        buttons[i].classList.add("muted");
+        buttons[i].disabled = true;
+      });
+
+      statusBox.textContent = "Подсказка 50:50 использована.";
+    }
+
+    function skipQuestion() {
+      if (usedSkip || locked) return;
+      usedSkip = true;
+      skipBtn.disabled = true;
+      statusBox.textContent = "Вопрос пропущен.";
+
+      setTimeout(() => {
+        if (currentQuestion === questions.length - 1) {
+          endGame(true);
+        } else {
+          currentQuestion++;
+          renderQuestion();
+        }
+      }, 900);
+    }
+
+    function getFinalPrize() {
+      if (guaranteedLevel >= 0) return prizes[guaranteedLevel];
+      return "0 баллов";
+    }
+
+    function endGame(wonAll) {
+      gameArea.style.display = "none";
+      finalScreen.style.display = "block";
+
+      if (wonAll) {
+        finalTitle.textContent = "Поздравляем!";
+        finalText.textContent = `Вы прошли всю игру и набрали ${prizes[prizes.length - 1]}! Правильных ответов: ${correctAnswers}.`;
+      } else {
+        finalTitle.textContent = "Игра окончена";
+        finalText.textContent = `Ваш результат: ${getFinalPrize()}. Правильных ответов: ${correctAnswers}.`;
+      }
+    }
+
+    function restartGame() {
+      currentQuestion = 0;
+      correctAnswers = 0;
+      guaranteedLevel = -1;
+      usedFifty = false;
+      usedSkip = false;
+      locked = false;
+
+      gameArea.style.display = "grid";
+      finalScreen.style.display = "none";
+      renderQuestion();
+    }
+
+    fiftyBtn.addEventListener("click", useFiftyFifty);
+    skipBtn.addEventListener("click", skipQuestion);
+    restartTopBtn.addEventListener("click", restartGame);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
